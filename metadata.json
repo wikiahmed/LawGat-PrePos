@@ -1,0 +1,6 @@
+{
+  "name": "Law GAT Prep",
+  "description": "A premium, feature-packed Law Graduate Assessment Test (LAW-GAT) preparation app with progress tracking, mock tests, daily quizzes, search, bookmarks, and offline database support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
