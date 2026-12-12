@@ -41,6 +41,7 @@ jobs:
           if not os.path.exists('app/src/main/res/drawable/law_gat_scales_logo_1781290937198.jpg'):
               open('app/src/main/res/drawable/law_gat_scales_logo_1781290937198.png','wb').write(png)
           for d in ['mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi']:
+            os.makedirs(f'app/src/main/res/mipmap-{d}', exist_ok=True)
               for name in ['ic_launcher','ic_launcher_round']:
                   if not os.path.exists(f'app/src/main/res/mipmap-{d}/{name}.webp'):
                       open(f'app/src/main/res/mipmap-{d}/{name}.png','wb').write(png)
