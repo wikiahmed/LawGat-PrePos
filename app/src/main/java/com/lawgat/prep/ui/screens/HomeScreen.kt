@@ -120,27 +120,27 @@ fun HomeScreen(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                // Admin Mode Switcher Button
+                // Student login entry (in-app admin removed in Phase 1)
                 Surface(
-                    onClick = { viewModel.switchRole(UserRole.ADMIN) },
+                    onClick = { viewModel.navigateTo(Screen.Login) },
                     shape = RoundedCornerShape(8.dp),
                     color = if (isDarkTheme) Color(0xFF6366F1).copy(alpha = 0.2f) else Color(0xFFEEF2FF),
                     border = BorderStroke(1.dp, if (isDarkTheme) Color(0xFF818CF8) else Color(0xFF6366F1)),
-                    modifier = Modifier.testTag("btn_switch_to_admin")
+                    modifier = Modifier.testTag("btn_student_login")
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.AdminPanelSettings,
-                            contentDescription = "Admin Mode",
+                            imageVector = Icons.Default.Person,
+                            contentDescription = "Student Login",
                             tint = if (isDarkTheme) Color(0xFF818CF8) else Color(0xFF4F46E5),
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Admin",
+                            text = "Login",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (isDarkTheme) Color(0xFF818CF8) else Color(0xFF4F46E5)
