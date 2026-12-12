@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.lawgat.prep.data.db.*
 import com.lawgat.prep.data.model.*
+import com.lawgat.prep.config.AppConfig
 import com.lawgat.prep.data.repository.LawGatRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -27,6 +28,8 @@ sealed interface Screen {
     object StudyPlanOverview : Screen
     object HecCurriculumDetail : Screen
     object RevisionQueue : Screen
+    object Login : Screen
+    object AccessRequest : Screen
 
     // Admin Screens
     object AdminDashboard : Screen
@@ -105,6 +108,9 @@ class LawGatViewModel(application: Application) : AndroidViewModel(application) 
     val currentUserRole: StateFlow<UserRole> = _currentUserRole.asStateFlow()
 
     fun switchRole(role: UserRole) {
+        // Student builds have no in-app admin (Phase 1). Academy admin
+        // uses the authenticated web panel; no PIN/backdoor entry.
+        if (role == UserRole.ADMIN && !AppConfig.ADMIN_UI_ENABLED) return
         _currentUserRole.value = role
         if (role == UserRole.ADMIN) {
             navigateTo(Screen.AdminDashboard)
@@ -116,6 +122,11 @@ class LawGatViewModel(application: Application) : AndroidViewModel(application) 
     private val backStack = mutableListOf<Screen>()
 
     fun navigateTo(screen: Screen) {
+        val isAdminScreen = screen is Screen.AdminDashboard ||
+            screen is Screen.AdminManageTopics || screen is Screen.AdminManageMcqs ||
+            screen is Screen.AdminManagePastPapers || screen is Screen.AdminManageFlashcards ||
+            screen is Screen.AdminManageLectures || screen is Screen.AdminReportedIssues
+        if (isAdminScreen && !AppConfig.ADMIN_UI_ENABLED) return
         backStack.add(_currentScreen.value)
         _currentScreen.value = screen
     }
