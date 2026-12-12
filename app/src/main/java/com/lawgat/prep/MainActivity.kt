@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.lawgat.prep.config.AppConfig
 import com.lawgat.prep.ui.theme.LawGatTheme
 import com.lawgat.prep.ui.screens.*
 import com.lawgat.prep.ui.screens.admin.*
@@ -80,7 +81,7 @@ fun MainAppScaffold(
         containerColor = Color.Transparent,
         bottomBar = {
             if (showBottomBar) {
-                if (currentUserRole == UserRole.ADMIN) {
+                if (AppConfig.ADMIN_UI_ENABLED && currentUserRole == UserRole.ADMIN) {
                     // --- ADMIN NAVIGATION BAR ---
                     NavigationBar(
                         modifier = Modifier
@@ -286,9 +287,11 @@ fun MainAppScaffold(
         },
         contentWindowInsets = WindowInsets.safeDrawing
     ) { innerPadding ->
+        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        DemoBanner()
         Box(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .drawBehind {
                     if (isDarkTheme) {
                         drawRect(color = Color(0xFF0F172A))
@@ -314,7 +317,7 @@ fun MainAppScaffold(
                         drawRect(color = Color(0xFFF8FAFC))
                     }
                 }
-                .padding(innerPadding)
+                .weight(1f)
         ) {
             AnimatedContent(
                 targetState = currentScreen,
@@ -338,17 +341,20 @@ fun MainAppScaffold(
                     is Screen.StudyPlanOverview -> HomeScreen(viewModel = viewModel)
                     is Screen.HecCurriculumDetail -> HomeScreen(viewModel = viewModel)
                     is Screen.RevisionQueue -> StatsScreen(viewModel = viewModel)
+                    is Screen.Login -> LoginScreen(viewModel = viewModel)
+                    is Screen.AccessRequest -> AccessRequestScreen(viewModel = viewModel)
 
                     // Admin Screens
-                    is Screen.AdminDashboard -> AdminDashboardScreen(viewModel = viewModel)
-                    is Screen.AdminManageTopics -> AdminManageTopicsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId)
-                    is Screen.AdminManageMcqs -> AdminManageMcqsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId, initialTopicId = screen.selectedTopicId)
-                    is Screen.AdminManagePastPapers -> AdminManagePastPapersScreen(viewModel = viewModel, initialYear = screen.selectedYear, initialSubjectId = screen.selectedSubjectId)
-                    is Screen.AdminManageFlashcards -> AdminManageFlashcardsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId)
-                    is Screen.AdminManageLectures -> AdminManageLecturesScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId, initialTopicId = screen.selectedTopicId)
-                    is Screen.AdminReportedIssues -> AdminReportedIssuesScreen(viewModel = viewModel)
+                    is Screen.AdminDashboard -> if (AppConfig.ADMIN_UI_ENABLED) AdminDashboardScreen(viewModel = viewModel) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminManageTopics -> if (AppConfig.ADMIN_UI_ENABLED) AdminManageTopicsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminManageMcqs -> if (AppConfig.ADMIN_UI_ENABLED) AdminManageMcqsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId, initialTopicId = screen.selectedTopicId) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminManagePastPapers -> if (AppConfig.ADMIN_UI_ENABLED) AdminManagePastPapersScreen(viewModel = viewModel, initialYear = screen.selectedYear, initialSubjectId = screen.selectedSubjectId) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminManageFlashcards -> if (AppConfig.ADMIN_UI_ENABLED) AdminManageFlashcardsScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminManageLectures -> if (AppConfig.ADMIN_UI_ENABLED) AdminManageLecturesScreen(viewModel = viewModel, initialSubjectId = screen.selectedSubjectId, initialTopicId = screen.selectedTopicId) else HomeScreen(viewModel = viewModel)
+                    is Screen.AdminReportedIssues -> if (AppConfig.ADMIN_UI_ENABLED) AdminReportedIssuesScreen(viewModel = viewModel) else HomeScreen(viewModel = viewModel)
                 }
             }
+        }
         }
     }
 }
