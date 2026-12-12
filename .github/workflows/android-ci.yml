@@ -51,9 +51,9 @@ jobs:
         with:
           gradle-version: '9.3.1'
       - name: Assemble debug
-        run: gradle :app:assembleDebug --console=plain
+        run: gradle :app:assembleDebug --console=plain --no-configuration-cache
       - name: Unit tests
-        run: gradle :app:testDebugUnitTest --console=plain
+        run: gradle :app:testDebugUnitTest --console=plain --no-configuration-cache
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
